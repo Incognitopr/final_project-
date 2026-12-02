@@ -6,12 +6,23 @@
  * Single file version of the complete project.
  */
 
-#include <iostream>
-#include <iomanip>
-#include <fstream>
-#include <sstream>
-#include <string>
-#include <cmath>
+// Permite utilizar entrada y salida de datos con cin y cout.
+#include <iostream>  // Menús, mensajes al usuario y captura de datos.
+
+// Permite formatear la salida (setw, fixed, setprecision, left, right).
+#include <iomanip>   // Tablas, histograma y porcentajes con 2 decimales.
+
+// Permite leer y escribir archivos mediante ifstream y ofstream.
+#include <fstream>  // Cargar y guardar swingStatesDF_50.csv.
+
+// Permite convertir y procesar texto usando stringstream e istringstream.
+#include <sstream>  // Validación de entradas y procesamiento de filas CSV.
+
+// Proporciona el tipo de dato string y sus funciones asociadas.
+#include <string>  // Manejo de estados, counties y datos de texto.
+
+// Proporciona funciones matemáticas como isfinite(), sqrt(), pow(), etc.
+#include <cmath>  // Validación de porcentajes usando isfinite().
 
 using namespace std;
 
