@@ -602,9 +602,7 @@ void findObservationsByCounty(
 // -----------------------------------------------------
 
 // Convierte texto a entero y verifica que sea valido.
-bool parseInteger(
-        const string& text,
-        int& number)
+bool parseInteger(const string& text, int& number)
 {
     istringstream stream(text);
 
@@ -764,9 +762,7 @@ bool loadObservations(Observation data[], int capacity)
         }
 
         // Verify duplicate IDs
-        for (int i = 0;
-             i < count;
-             i++)
+        for (int i = 0; i < count; i++)
         {
             if (temp[i].id == obs.id)
             {
@@ -787,9 +783,7 @@ bool loadObservations(Observation data[], int capacity)
 
     // Clear destination
 
-    for (int i = 0;
-         i < capacity;
-         i++)
+    for (int i = 0; i < capacity; i++)
     {
         data[i] = Observation();
     }
@@ -802,20 +796,13 @@ bool loadObservations(Observation data[], int capacity)
 
     file.close();
 
-    cout
-    << "\nYour observations were successfully loaded!\n";
+    cout << "\nYour observations were successfully loaded!\n";
 
-    cout
-    << "Observations loaded: "
-    << count
-    << endl;
+    cout << "Observations loaded: " << count << endl;
 
     if (skipped > 0)
     {
-        cout
-        << "Observations not loaded: "
-        << skipped
-        << endl;
+        cout << "Observations not loaded: " << skipped << endl;
     }
 
     return true;
@@ -829,15 +816,11 @@ bool loadObservations(Observation data[], int capacity)
  * OPCION 7: Guarda los registros en el CSV.
  * Reemplaza el contenido anterior con los datos actuales.
  */
-bool saveObservations(
-        const Observation data[],
-        int capacity)
+bool saveObservations(const Observation data[], int capacity)
 {
-    cout
-    << "\nSAVING TO FILE\n";
+    cout << "\nSAVING TO FILE\n";
 
-    cout
-    << "---------------------------------------------------\n";
+    cout << "---------------------------------------------------\n";
 
     // Abre el CSV y reemplaza su contenido anterior.
     ofstream file("swingStatesDF_50.csv");
@@ -845,19 +828,16 @@ bool saveObservations(
     // Verifica si el archivo se pudo abrir.
     if (!file.is_open())
     {
-        cout
-        << "Could not save to file!\n";
+        cout << "Could not save to file!\n";
 
         return false;
     }
 
     // Escribe los nombres de las columnas del CSV.
-    file
-    << "id,state,county,total_votes, dem_votes,rep_votes,dem_share\n";
+    file << "id,state,county,total_votes, dem_votes,rep_votes,dem_share\n";
 
     // Guarda el porcentaje con dos decimales.
-    file
-    << fixed << setprecision(2);
+    file << fixed << setprecision(2);
 
     // Recorre todos los espacios del array.
     for (int i = 0; i < capacity; i++)
@@ -889,8 +869,7 @@ bool saveObservations(
         return false;
     }
 
-    cout
-    << "Your observations were successfully saved!\n";
+    cout << "Your observations were successfully saved!\n";
 
     return true;
 }
@@ -900,20 +879,15 @@ bool saveObservations(
 // -----------------------------------------------------
 
 // OPCION 9: Crea el histograma de Democratic Share.
-void createHistogram(
-        const Observation data[],
-        int capacity)
+void createHistogram(const Observation data[], int capacity)
 {
     cout << "\nHISTOGRAM OPTION\n";
 
-    cout
-    << "---------------------------------------------------\n";
+    cout << "---------------------------------------------------\n";
 
-    cout
-    << "Column name: DEM SHARE\n";
+    cout << "Column name: DEM SHARE\n";
 
-    cout
-    << "---------------------------------------------------\n";
+    cout << "---------------------------------------------------\n";
 
     // Define los 10 grupos del histograma.
     const int BINS = 10;
@@ -1022,16 +996,13 @@ void createHistogram(
     // Muestra los intervalos de los porcentajes.
     for (int i = 0; i < BINS; i++)
     {
-        cout << setw(8) << (to_string(i * 10) + "-" + to_string((i + 1) * 10)
-           );
+        cout << setw(8) << (to_string(i * 10) + "-" + to_string((i + 1) * 10));
     }
 
-    cout
-    << "\n     Democratic share (%)\n";
+    cout << "\n     Democratic share (%)\n";
 
     // Muestra la cantidad total de registros utilizados.
-    cout
-    << "\nObservations analyzed: " << count << endl;
+    cout << "\nObservations analyzed: " << count << endl;
 }
 
 // -----------------------------------------------------
@@ -1040,21 +1011,16 @@ void createHistogram(
 // -----------------------------------------------------
 
 // OPCION 10: Calcula las medidas de tendencia central.
-void calculateStatistics(
-        const Observation data[],
-        int capacity)
+void calculateStatistics(const Observation data[], int capacity)
 {
-    cout
-    << "\nMEASURES OF CENTRAL TENDENCY BY COLUMN\n";
+    cout << "\nMEASURES OF CENTRAL TENDENCY BY COLUMN\n";
 
-    cout
-    << "---------------------------------------------------\n";
+    cout << "---------------------------------------------------\n";
 
     // Guarda la columna seleccionada por el usuario.
     string columnName;
 
-    cout
-    << "Enter COLUMN name: ";
+    cout << "Enter COLUMN name: ";
 
     if (!getline(cin, columnName))
     {
