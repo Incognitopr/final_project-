@@ -1275,9 +1275,7 @@ int main()
         // Verifica que sea un entero entre 1 y 11.
         if (!(stream >> option) || (stream >> extra) || option < 1 || option > 11)
         {
-            cout
-            << "\nInvalid option. "
-            << "Try again.\n";
+            cout << "\nInvalid option. Try again.\n";
 
             continue;
         }
